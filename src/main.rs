@@ -1,11 +1,18 @@
-use std::env;
+use serde::Deserialize;
+
+#[derive(Debug, Deserialize)]
+struct Config {
+    environment: String,
+    app_user: String,
+    port: u16,
+}
 
 fn main() {
-    dotenvy::dotenv().ok(); // Load form .env
+    dotenvy::dotenv().ok(); // Load from .env
 
-    let environment = env::var("ENVIRONMENT").expect("ENVIRONMENT not set");
-    let app_user = env::var("APP_USER").expect("APP_USER not set");
+    let config: Config = envy::from_env().expect("Failed to load config");
 
-    println!("ENVIRONMENT = {}", environment);
-    println!("USER = {}", app_user);
+    println!("{:?}", config.app_user);
+    println!("{:?}", config.environment);
+    println!("{:?}", config.port);
 }

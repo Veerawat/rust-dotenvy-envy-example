@@ -5,3 +5,6 @@ edition = "2024"
 
 [dependencies]
 dotenvy = "0.15.7"
+envy = "0.4.2"
+serde = { version = "1.0.228", features = ["derive"] }
+
